@@ -47,7 +47,7 @@ Después se probó con 2 y 7, cuya suma debe dar 9.
 
 ![](https://github.com/dafsgit/Microcontrollers-P1/blob/main/images/suma_2_7_9.png)
 
-Por último, para comprobar que funciona hasta el 15, se realizó la suma de 8 y 10, que debería resultar en un "-" en el display.
+Por último, para comprobar que funciona hasta el 15, se realizó la suma de 8 y 10, que debería resultar en un "-" en el display. Esto sucede porque el resultado de la suma (18) es mayor que 15.
 
 ![](https://github.com/dafsgit/Microcontrollers-P1/blob/main/images/suma_8_10_guion.png)
 
