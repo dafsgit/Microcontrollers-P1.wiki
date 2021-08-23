@@ -64,3 +64,10 @@ Cabe resaltar que al realizar varias comprobaciones de este tipo para obtener to
 ### _Daniel_
 _¿Se cumplieron los objetivos de la práctica? ¿Se presentó algún problema al usar sólo 4 pines del puerto para leer cada uno de los números? De ser
 así, ¿cómo lo solucionaste?_
+
+Los objetivos de la práctica se cumplieron en su totalidad, pero caben resalatar algunos factores importantes con los que nos encontramos durante el desarrollo. El primer factor es el de el corrimiento de los 4 bits más significativos de una de nuestras variables, inicialmente utilizamos la instrucción RRNCF, la cual recorre los bits un espacio a la derecha, lo que requería repetir la instrucción 4 veces; posteriormente descubrimos una instrucción que cumplía la misma función con un solo uso, SWAPF, cuyo objetivos es intercambiar de lugar los 4 MSB con los 4 LSB.
+El segundo factor fue que no estábamos especificando a qué registro queríamos mover nuestras variables con la instrucción MOVF, pues inicialmente no lo estábamos especificando.
+
+Debido a lo anterior, concluímos que:
+ 1) Vale la pena investigar si existen instrucciones en lenguaje ensamblador que nos faciliten y/o optimicen la construcción del programa.
+ 2) Debemos ser más conscientes de los operandos utilizados en las instrucciones, y lo que implican.
