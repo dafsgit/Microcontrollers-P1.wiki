@@ -1,10 +1,18 @@
 # **Resumen**
-### _Óscar_
-_¡yay!_
+El objetivo principal de esta práctica era implementar un sistema que permitiera decodificar un número binario de 8 bits para ser mostrado gráficamente por un digito en un display de 7 segmentos. Para la realización de este sistema se realizó un código en lenguaje ensamblador escrito en el entorno _MPLAB X IDE_. Aquí se realizó un sumador de dos números de 4 bits los cuáles estaban asignados como entrada en el puerto B del microcontrolador. Estos números que eran insertados por medio de switches tenían un rango de 0 a 15 en decimal, por lo tanto, la suma de ambos números podía resultar entre 0 y 30, pero debido a la presencia de un único display el resultado de la suma también se vería limitado a ‘F’ en hexadecimal. Para cualquier resultado que sobrepasara el límite se indicaría con un guion medio (-). Finalmente fue utilizado el software de simulación _Proteus_, cargando el programa en el PIC18F4550 y realizando las conexiones pertinentes. De esta forma pudimos comprobar el correcto funcionamiento del programa, ya que todas las posibles combinaciones en las sumas nos imprimían los resultados esperados en el display.
 
 # **Conceptos básicos**
-### _Óscar_
-_Definición de materiales_
+### _Lenguaje ensamblador_
+Lenguaje de bajo nivel que constituye una representación directa del _código máquina_ legible para personas. Es un código escrito para ser utilizado en microprocesadores.
+
+### _PIC18F4550_
+Es un circuito integrado programable capaz de poder realizar y controlar tareas en repetidas veces. El MCU cuenta con 8 Bits, 48 MHz, 32 KB, 2 KB, 40 Pines y pertenece a la familia de microcontroladores PIC18 de _Microchip_.
+
+### _MPLAB X IDE_
+Editor IDE gratuito destinado para desarrollar, configurar, depurar y calificar diseños integrados para la mayoría de los microcontroladores, microprocesadores y controladores de señales digitales de Microchip.
+
+### _Proteus Design Suite_
+software de captura de esquemas, simulación y auto-ruteado, capaz de simular en tiempo real sistemas completos basados en microcontrolador.
 
 # **Descripción**
 ### _Daniel_
