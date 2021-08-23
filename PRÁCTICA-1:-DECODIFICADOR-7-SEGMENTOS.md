@@ -35,7 +35,7 @@ El programa se editó en _MPLAB X IDE_ y se programó en lenguaje ensamblador. S
 
 Para armar el circuito completo se utilizó el PIC18F4550, 8 resistencias de 10K ohms, una de 50 ohms, 8 switches, un display de 7 segmentos y la representación de una fuente de voltaje de 5V para simular la señal en ALTO.
 
-_imagen: vista_
+![vista_del_circuito](https://github.com/dafsgit/Microcontrollers-P1/images/vista.png)
 
 Al cargar el hexadecimal generado por _MPLAB X_, lo único que queda es probar la práctica. Con este propósito, se introdujeron diferentes valores en el puerto B para observar la salida en el display de 7 segmentos.
 
