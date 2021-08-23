@@ -30,7 +30,7 @@ El propósito del programa es realizar una suma. Para lograrlo, el puerto B del 
 
 Para hacer funcionar el programa, el puerto B tiene conectados switches para introducir los dos números deseados para sumarlos, es lo único que se tiene que hacer. El resultado de la suma se muestra en un display de 7 segmentos (conectado al puerto D) en formato hexadecimal, esto quiere decir que si la suma es mayor a 15 (0x0F), no se podrá mostrar en sólo un dígito. En este caso, se eligió mostrar un guión medio (-).
 
-![](https://github.com/dafsgit/Microcontrollers-P1/blob/main/images/puertos_bits.png)
+
 
 ### _¿Cómo lo hace?_
 
