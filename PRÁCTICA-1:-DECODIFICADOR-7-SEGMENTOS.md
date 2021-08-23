@@ -35,21 +35,21 @@ El programa se editó en _MPLAB X IDE_ y se programó en lenguaje ensamblador. S
 
 Para armar el circuito completo se utilizó el PIC18F4550, 8 resistencias de 10K ohms, una de 50 ohms, 8 switches, un display de 7 segmentos y la representación de una fuente de voltaje de 5V para simular la señal en ALTO.
 
-![vista_del_circuito](https://github.com/dafsgit/Microcontrollers-P1/images/vista.png)
+![](https://github.com/dafsgit/Microcontrollers-P1/blob/main/images/vista.png)
 
 Al cargar el hexadecimal generado por _MPLAB X_, lo único que queda es probar la práctica. Con este propósito, se introdujeron diferentes valores en el puerto B para observar la salida en el display de 7 segmentos.
 
 Los primeros valores fueron 3 y 8, cuya suma debe dar 11, que se representa con una "b" en el display.
 
-_imagen: 3+8=11_
+![](https://github.com/dafsgit/Microcontrollers-P1/blob/main/images/suma_3_8_b.png)
 
-Después se probó con 2 y 5, cuya suma debe dar 7.
+Después se probó con 2 y 7, cuya suma debe dar 9.
 
-_imagen: 2+5=7_
+![](https://github.com/dafsgit/Microcontrollers-P1/blob/main/images/suma_2_7_9.png)
 
 Por último, para comprobar que funciona hasta el 15, se realizó la suma de 8 y 10, que debería resultar en un "-" en el display.
 
-_imagen: 8+10=18(-)_
+![](https://github.com/dafsgit/Microcontrollers-P1/blob/main/images/suma_8_10_guion.png)
 
 Cabe resaltar que al realizar varias comprobaciones de este tipo para obtener todos los dígitos del 0 a F, ninguna operación o representación resultó en un error. Esto significa que el programa es correcto, pues si hubiera algún defecto en el código, el display no se hubiera comportado como era esperado, no dibujando el dígito correcto.
 
