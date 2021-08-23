@@ -10,15 +10,15 @@ _Definición de materiales_
 ### _Daniel_
 _Qué materiales se utilizan y qué hace_
 
- 1) Protoboard: tablero con orificios conectados eléctricamente entre sí en el interior, sirve para el armado de circuitos debido a que se pueden conectar componenetes eléctricos y cables.
+ 1) Protoboard: tablero con orificios conectados eléctricamente entre sí en el interior, sirve para el armado de circuitos debido a que se pueden conectar componentes eléctricos y cables.
 
  2) PIC18F4550: circuito integrado programable capaz de realizar y controlar tareas programadas. 8 Bits, 48 Mhz, 32 KB, 2 KB, 40 pines.
 
- 3) 4 push button: dispositivo utilizado para realizar una función programada al presionarse.
+ 3) 8 switches: dispositivo utilizado para realizar una función programada al cambiar de estado (bajo a alto y viceversa).
 
  4) Display de 7 segmentos: dispositivo electrónico de visualización, son utilizados para representar números o letras.
 
- 5) Resistencias de 1k Ohm: componente eléctrico utilizado para reducir la cantidad de corriente que pasa a través de un conductor.
+ 5) Resistencias de 10k ohms: componente eléctrico utilizado para reducir la cantidad de corriente que pasa a través de un conductor.
 
 # **¿Cómo funciona?**
 ### _Dafne_
