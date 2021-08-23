@@ -23,7 +23,7 @@ El programa se editó en _MPLAB X IDE_ y se programó en lenguaje ensamblador. S
 
 Para armar el circuito completo se utilizó el PIC18F4550, 8 resistencias de 10K ohms, una de 50 ohms, 8 switches, un display de 7 segmentos y la representación de una fuente de voltaje de 5V para simular la señal en ALTO.
 
-![](https://drive.google.com/file/d/1bMyte1yJCceET2S8a3BuBdIfgVoCBkEh/view?usp=sharing)
+![R](https://drive.google.com/file/d/1bMyte1yJCceET2S8a3BuBdIfgVoCBkEh/view?usp=sharing)
 
 # **Conclusiones**
 ### _Daniel_
