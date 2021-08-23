@@ -40,16 +40,19 @@ Para armar el circuito completo se utilizó el PIC18F4550, 8 resistencias de 10K
 Al cargar el hexadecimal generado por _MPLAB X_, lo único que queda es probar la práctica. Con este propósito, se introdujeron diferentes valores en el puerto B para observar la salida en el display de 7 segmentos.
 
 Los primeros valores fueron 3 y 8, cuya suma debe dar 11, que se representa con una "b" en el display.
+
 b'1000' + b'0011' = b'1011' = hex'b' = dec'11'
 
 ![](https://github.com/dafsgit/Microcontrollers-P1/blob/main/images/suma_3_8_b.png)
 
 Después se probó con 2 y 7, cuya suma debe dar 9.
+
 b'0010' + b'0111' = b'1001' = hex'9' = dec'9'
 
 ![](https://github.com/dafsgit/Microcontrollers-P1/blob/main/images/suma_2_7_9.png)
 
 Por último, para comprobar que funciona hasta el 15, se realizó la suma de 8 y 10, que debería resultar en un "-" en el display. Esto sucede porque el resultado de la suma (18) es mayor que 15.
+
 b'1000' + b'1010' = b'10010' = hex'12' = dec'18'
 
 ![](https://github.com/dafsgit/Microcontrollers-P1/blob/main/images/suma_8_10_guion.png)
