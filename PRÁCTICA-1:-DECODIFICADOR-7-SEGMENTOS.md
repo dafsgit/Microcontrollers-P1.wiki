@@ -47,13 +47,13 @@ b'1000' + b'0011' = b'1011' = hex'b' = dec'11'
 
 Después se probó con 2 y 7, cuya suma debe dar 9.
 
-b'0010' + b'0111' = b'1001' = hex'9' = dec'9'
+b'0111' + b'0010' = b'1001' = hex'9' = dec'9'
 
 ![](https://github.com/dafsgit/Microcontrollers-P1/blob/main/images/suma_2_7_9.png)
 
 Por último, para comprobar que funciona hasta el 15, se realizó la suma de 8 y 10, que debería resultar en un "-" en el display. Esto sucede porque el resultado de la suma (18) es mayor que 15.
 
-b'1000' + b'1010' = b'10010' = hex'12' = dec'18'
+b'1010' + b'1000' = b'10010' = hex'12' = dec'18'
 
 ![](https://github.com/dafsgit/Microcontrollers-P1/blob/main/images/suma_8_10_guion.png)
 
