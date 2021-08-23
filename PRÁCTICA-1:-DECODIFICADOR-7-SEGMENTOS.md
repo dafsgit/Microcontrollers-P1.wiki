@@ -31,7 +31,7 @@ Al cargar el hexadecimal generado por _MPLAB X_, lo único que queda es probar l
 
 Los primeros valores fueron 3 y 8, cuya suma debe dar 11, que se representa con una "b" en el display.
 
-_imagen: 3+6=9_
+_imagen: 3+8=11_
 
 Después se probó con 2 y 5, cuya suma debe dar 7.
 
