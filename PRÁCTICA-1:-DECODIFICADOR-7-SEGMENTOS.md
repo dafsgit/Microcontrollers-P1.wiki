@@ -34,6 +34,91 @@ Para hacer funcionar el programa, el puerto B tiene conectados switches para int
 
 ### _¿Cómo lo hace?_
 
+Primero que nada, el puerto B se declara como entrada y el puerto D como salida. De esta forma, el puerto B puede recibir valores del exterior (por medio de los switches) y el puerto D puede transmitir valores (con el display de 7 segmentos). También se limpia el puerto D, para iniciar con ceros.
+```
+SETF	TRISB
+CLRF	TRISD
+CLRF	PORTD
+```
+Después se adquieren los operandos que coloca el usuario gracias a los switches conectados al puerto B. Para dividir todo el puerto B en dos datos diferentes, se utilizaron máscaras de bits para guardar en cada operando sólo 4 bits de los 8 disponibles.
+```
+CONSTANT MASK_LOWER = b'00001111'
+CONSTANT MASK_UPPER = b'11110000'
+```
+Luego, estas máscaras se utilizan sobre la información recibida del puerto B, asignando los 4 bits menos significativos a `DATA_A`y los 4 más significativos a `DATA_B`.
+```
+MOVF PORTB, W			
+MOVWF TEMP				
+    
+ANDLW MASK_LOWER			
+MOVWF DATA_A		
+
+MOVF TEMP, W	
+ANDLW MASK_UPPER	
+MOVWF DATA_B	
+```
+Sin embargo, tenemos el problema de que `DATA_B` realmente no significa el número que el usuario está introduciendo, pues deberían ser los 4 bits menos significativos, pero están en el lugar de los bits más significativos y la máscara los mantuvo en esa posición. Para arreglar esto, se utilizó la función swap, que intercambia los nibbles superior e inferior del registro, dejando los dígitos recuperados del puerto B con la máscara en el lugar correcto. Esta situación sólo se presenta en `DATA_B`, ya que `DATA_A` ocupa desde el principio los 4 bits menos significativos.
+```
+SWAPF DATA_B, F	
+```
+Ya que se obtuvieron los números a sumar, se tiene que realizar la operación. Para esto, se recupera `DATA_A` y se coloca en `WREG`, para después aplicar la operación de suma entre `DATA_B` y `WREG`. El resultado se mueve al registro temporal.
+```
+MOVF DATA_A, W			
+ADDWF DATA_B, W			
+MOVWF TEMP
+```
+Lo que sigue es traducir el resultado de la suma para expresarlo en el display. Para ello, se tiene que identificar qué número dio la suma, para asociarlo con el dígito a expresar. Hay un caso por dígito que puede expresar el display; de 0 a 15 (F). Se logra llevando el resultado a `WREG` para restarle cada literal, si la resta es cero, quiere decir que el resultado tiene el valor de la literal. La siguiente instrucción brinca a una etiqueta si el resultado en `WREG` es cero.
+```
+BZ CASE0				
+       
+SUBLW 0x01				
+BZ CASE1				
+    
+MOVF TEMP, W			
+SUBLW 0x02				
+BZ CASE2
+
+...
+
+MOVF TEMP, W
+SUBLW 0x0F
+BZ CASEF
+    
+BRA DEFAULT
+```
+Cada uno de los casos contiene la traducción del número al display de 7 segmentos. Se convierte en una palabra de 8 bits, pues el display tiene 7 segmentos y cada uno está asociado a un bit; si se manda señal en ALTO, el segmento se enciende, en BAJO permanece apagado. Por la conexión del display al puerto D, el orden de la salida y los segmentos es: 'gfedcba'.
+
+Como se mencionó previamente, el display sólo puede expresar dígitos de 0 a F. Por esto, cualquier resultado de suma que dé más de F, llega al caso default: un guión intermedio que se logra encendiendo sólo el segmento del medio (g).
+```
+CASE0:					
+    MOVLW b'00111111'			
+    MOVWF PORTD				
+    GOTO loop				
+    
+CASE1:					
+    MOVLW b'00000110'			
+    MOVWF PORTD				
+    GOTO loop				
+    
+CASE2:
+    MOVLW b'01011011'
+    MOVWF PORTD
+    GOTO loop
+
+...
+
+CASEF:
+    MOVLW b'01110001'
+    MOVWF PORTD
+    GOTO loop
+    
+DEFAULT:
+    MOVLW b'01000000'			
+    MOVWF PORTD
+    GOTO loop
+```
+Para que el programa esté siempre activo, cada caso termina en una instrucción `GOTO`, que indica ir al inicio para realizar toda la lectura y operación de nuevo.
+
 # **Resultados**
 El programa se editó en _MPLAB X IDE_ y se programó en lenguaje ensamblador. Sin embargo, se utilizó el software de simulación _Proteus 8 Professional_ para visualizarlo y comprobar su correcto funcionamiento. Esto gracias a que en _Proteus_ se puede añadir el microcontrolador a un circuito para simular su funcionamiento real.
 
