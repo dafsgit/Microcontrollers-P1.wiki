@@ -15,7 +15,9 @@ _Qué materiales se utilizan y qué hace_
 
 El propósito del programa es realizar una suma. Para lograrlo, el puerto B del PIC18F4550 funciona como entrada. Los 4 bits menos significativos  representan un operando (RB0 a RB3) y los 4 bits más significativos representan el otro (RB4 a RB7). Ambos operandos reciben números del 0 al 15 en binario, ya que están limitados a 4 bits.
 
-Para hacer funcionar el programa, el puerto B tiene conectados switches para introducir los dos números deseados para sumarlos, es lo único que se tiene que hacer. El resultado de la suma se muestra en un display de 7 segmentos en formato hexadecimal, esto quiere decir que si la suma es mayor a 15 (0x0F), no se podrá mostrar en sólo un dígito. En este caso, se eligió mostrar un guión medio (-).
+Para hacer funcionar el programa, el puerto B tiene conectados switches para introducir los dos números deseados para sumarlos, es lo único que se tiene que hacer. El resultado de la suma se muestra en un display de 7 segmentos (conectado al puerto D) en formato hexadecimal, esto quiere decir que si la suma es mayor a 15 (0x0F), no se podrá mostrar en sólo un dígito. En este caso, se eligió mostrar un guión medio (-).
+
+_imagen: bits de puerto b y d_
 
 # **Resultados**
 ### _Dafne_
@@ -23,7 +25,20 @@ El programa se editó en _MPLAB X IDE_ y se programó en lenguaje ensamblador. S
 
 Para armar el circuito completo se utilizó el PIC18F4550, 8 resistencias de 10K ohms, una de 50 ohms, 8 switches, un display de 7 segmentos y la representación de una fuente de voltaje de 5V para simular la señal en ALTO.
 
-![R](https://drive.google.com/file/d/1bMyte1yJCceET2S8a3BuBdIfgVoCBkEh/view?usp=sharing)
+_imagen: vista_
+
+Al cargar el hexadecimal generado por _MPLAB X_, lo único que queda es probar la práctica. Con este propósito, se introdujeron diferentes valores en el puerto B para observar la salida en el display de 7 segmentos.
+
+Los primeros valores fueron 3 y 8, cuya suma debe dar 11, que se representa con una "b" en el display.
+_imagen: 3+6=9_
+
+Después se probó con 2 y 5, cuya suma debe dar 7.
+_imagen: 2+5=7_
+
+Por último, para comprobar que funciona hasta el 15, se realizó la suma de 8 y 10, que debería resultar en un "-" en el display.
+_imagen: 8+10=18(-)_
+
+Cabe resaltar que al realizar varias comprobaciones de este tipo para obtener todos los dígitos del 0 a F, ninguna operación o representación resultó en un error. Esto significa que el programa es correcto, pues si hubiera algún defecto en el código, el display no se hubiera comportado como era esperado, no dibujando el dígito correcto.
 
 # **Conclusiones**
 ### _Daniel_
