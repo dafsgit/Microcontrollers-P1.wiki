@@ -30,12 +30,15 @@ _imagen: vista_
 Al cargar el hexadecimal generado por _MPLAB X_, lo único que queda es probar la práctica. Con este propósito, se introdujeron diferentes valores en el puerto B para observar la salida en el display de 7 segmentos.
 
 Los primeros valores fueron 3 y 8, cuya suma debe dar 11, que se representa con una "b" en el display.
+
 _imagen: 3+6=9_
 
 Después se probó con 2 y 5, cuya suma debe dar 7.
+
 _imagen: 2+5=7_
 
 Por último, para comprobar que funciona hasta el 15, se realizó la suma de 8 y 10, que debería resultar en un "-" en el display.
+
 _imagen: 8+10=18(-)_
 
 Cabe resaltar que al realizar varias comprobaciones de este tipo para obtener todos los dígitos del 0 a F, ninguna operación o representación resultó en un error. Esto significa que el programa es correcto, pues si hubiera algún defecto en el código, el display no se hubiera comportado como era esperado, no dibujando el dígito correcto.
